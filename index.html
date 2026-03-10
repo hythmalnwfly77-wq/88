@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة برو - الآلة الحاسبة المتطورة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 10px;
+        }
+
+        .calculator-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .calculator {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .display {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: left;
+            min-height: 120px;
+            word-wrap: break-word;
+            word-break: break-all;
+        }
+
+        .history {
+            font-size: 1rem;
+            color: #95a5a6;
+            min-height: 25px;
+            margin-bottom: 10px;
+            text-align: right;
+        }
+
+        .current {
+            font-size: 2.5rem;
+            font-weight: bold;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1px;
+            background: #ecf0f1;
+        }
+
+        .btn {
+            border: none;
+            padding: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            border: 1px solid #f0f0f0;
+        }
+
+        .btn:hover {
+            background: #bdc3c7;
+            transform: scale(0.98);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .number {
+            background: white;
+            color: #2c3e50;
+        }
+
+        .operator {
+            background: #f39c12;
+            color: white;
+        }
+
+        .operator:hover {
+            background: #e67e22;
+        }
+
+        .function {
+            background: #3498db;
+            color: white;
+        }
+
+        .function:hover {
+            background: #2980b9;
+        }
+
+        .equals {
+            background: #27ae60;
+            color: white;
+        }
+
+        .equals:hover {
+            background: #229954;
+        }
+
+        .btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+        }
+
+        @media (max-width: 480px) {
+            .calculator-container {
+                padding: 10px;
+            }
+            
+            .btn {
+                padding: 15px;
+                font-size: 1rem;
+            }
+            
+            .current {
+                font-size: 2rem;
+            }
+        }
+
+        .scientific-mode {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1px;
+            background: #ecf0f1;
+            margin-top: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="calculator">
+            <!-- شاشة العرض -->
+            <div class="display">
+                <div class="history" id="history"></div>
+                <div class="current" id="display">0</div>
+            </div>
+            
+            <!-- الأزرار الأساسية -->
+            <div class="buttons">
+                <button class="btn function" onclick="appendToDisplay('Math.sin(')">sin</button>
+                <button class="btn function" onclick="appendToDisplay('Math.cos(')">cos</button>
+                <button class="btn function" onclick="appendToDisplay('Math.tan(')">tan</button>
+                <button class="btn function" onclick="appendToDisplay('Math.sqrt(')">√</button>
+                <button class="btn function" onclick="clearDisplay()">C</button>
+                
+                <button class="btn function" onclick="appendToDisplay('Math.log(')">log</button>
+                <button class="btn function" onclick="appendToDisplay('Math.PI')">π</button>
+                <button class="btn function" onclick="appendToDisplay('Math.E')">e</button>
+                <button class="btn function" onclick="appendToDisplay('**')">x^y</button>
+                <button class="btn function" onclick="deleteLast()">⌫</button>
+                
+                <button class="btn number" onclick="appendToDisplay('7')">7</button>
+                <button class="btn number" onclick="appendToDisplay('8')">8</button>
+                <button class="btn number" onclick="appendToDisplay('9')">9</button>
+                <button class="btn operator" onclick="appendToDisplay('/')">÷</button>
+                <button class="btn operator" onclick="appendToDisplay('%')">%</button>
+                
+                <button class="btn number" onclick="appendToDisplay('4')">4</button>
+                <button class="btn number" onclick="appendToDisplay('5')">5</button>
+                <button class="btn number" onclick="appendToDisplay('6')">6</button>
+                <button class="btn operator" onclick="appendToDisplay('*')">×</button>
+                <button class="btn function" onclick="appendToDisplay('**2')">x²</button>
+                
+                <button class="btn number" onclick="appendToDisplay('1')">1</button>
+                <button class="btn number" onclick="appendToDisplay('2')">2</button>
+                <button class="btn number" onclick="appendToDisplay('3')">3</button>
+                <button class="btn operator" onclick="appendToDisplay('-')">−</button>
+                <button class="btn function" onclick="appendToDisplay('1/')">1/x</button>
+                
+                <button class="btn number" onclick="appendToDisplay('0')">0</button>
+                <button class="btn number" onclick="appendToDisplay('.')">.</button>
+                <button class="btn operator" onclick="appendToDisplay('+')">+</button>
+                <button class="btn equals" onclick="calculate()">=</button>
+                <button class="btn function" onclick="toggleSign()">±</button>
+            </div>
+
+            <!-- أزرار إضافية للوضع العلمي -->
+            <div class="scientific-mode">
+                <button class="btn function" onclick="appendToDisplay('Math.asin(')">asin</button>
+                <button class="btn function" onclick="appendToDisplay('Math.acos(')">acos</button>
+                <button class="btn function" onclick="appendToDisplay('Math.atan(')">atan</button>
+                <button class="btn function" onclick="appendToDisplay('Math.sinh(')">sinh</button>
+                <button class="btn function" onclick="appendToDisplay('Math.cosh(')">cosh</button>
+                
+                <button class="btn function" onclick="appendToDisplay('Math.exp(')">exp</button>
+                <button class="btn function" onclick="appendToDisplay('Math.log10(')">log10</button>
+                <button class="btn function" onclick="appendToDisplay('Math.log2(')">log2</button>
+                <button class="btn function" onclick="appendToDisplay('Math.abs(')">abs</button>
+                <button class="btn function" onclick="appendToDisplay('Math.floor(')">floor</button>
+                
+                <button class="btn function" onclick="appendToDisplay('(')">(</button>
+                <button class="btn function" onclick="appendToDisplay(')')">)</button>
+                <button class="btn function" onclick="appendToDisplay('Math.pow(2,')">2^x</button>
+                <button class="btn function" onclick="appendToDisplay('Math.pow(10,')">10^x</button>
+                <button class="btn function" onclick="copyResult()">نسخ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById('display');
+        let history = document.getElementById('history');
+        let currentInput = '';
+        let lastResult = '';
+        let calculationHistory = [];
+
+        // تحميل التاريخ من localStorage
+        try {
+            const savedHistory = localStorage.getItem('calcHistory');
+            if (savedHistory) {
+                calculationHistory = JSON.parse(savedHistory);
+            }
+        } catch (e) {
+            console.log('خطأ في تحميل التاريخ');
+        }
+
+        function appendToDisplay(value) {
+            currentInput += value;
+            display.innerText = currentInput;
+        }
+
+        function clearDisplay() {
+            currentInput = '';
+            display.innerText = '0';
+            history.innerText = '';
+        }
+
+        function deleteLast() {
+            currentInput = currentInput.slice(0, -1);
+            display.innerText = currentInput || '0';
+        }
+
+        function calculate() {
+            try {
+                let expression = currentInput;
+                
+                // استبدال الرموز العربية
+                expression = expression.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+                
+                // حفظ العملية في التاريخ
+                history.innerText = expression + ' =';
+                
+                // تنفيذ العملية الحسابية
+                let result = eval(expression);
+                
+                // تنسيق النتيجة
+                if (Number.isFinite(result)) {
+                    if (result.toString().length > 12) {
+                        result = result.toExponential(6);
+                    }
+                    
+                    display.innerText = result;
+                    currentInput = result.toString();
+                    
+                    // حفظ في التاريخ
+                    saveToHistory(expression, result);
+                } else {
+                    throw new Error('نتيجة غير صالحة');
+                }
+            } catch (error) {
+                display.innerText = 'خطأ';
+                currentInput = '';
+                setTimeout(() => {
+                    display.innerText = '0';
+                    history.innerText = '';
+                }, 1500);
+            }
+        }
+
+        function toggleSign() {
+            if (currentInput && !isNaN(currentInput)) {
+                currentInput = (parseFloat(currentInput) * -1).toString();
+                display.innerText = currentInput;
+            }
+        }
+
+        function saveToHistory(expression, result) {
+            calculationHistory.push({ 
+                expression, 
+                result, 
+                time: new Date().toLocaleString('ar-EG') 
+            });
+            
+            // حفظ آخر 20 عملية فقط
+            if (calculationHistory.length > 20) {
+                calculationHistory = calculationHistory.slice(-20);
+            }
+            
+            localStorage.setItem('calcHistory', JSON.stringify(calculationHistory));
+        }
+
+        function copyResult() {
+            navigator.clipboard.writeText(display.innerText).then(() => {
+                alert('تم النسخ: ' + display.innerText);
+            }).catch(() => {
+                alert('فشل النسخ');
+            });
+        }
+
+        function showHistory() {
+            if (calculationHistory.length === 0) {
+                alert('لا يوجد تاريخ');
+                return;
+            }
+            
+            let historyText = '📋 تاريخ العمليات:\n\n';
+            calculationHistory.forEach((item, index) => {
+                historyText += `${index + 1}. ${item.expression} = ${item.result}\n   🕒 ${item.time}\n\n`;
+            });
+            
+            alert(historyText);
+        }
+
+        // إضافة اختصارات لوحة المفاتيح
+        document.addEventListener('keydown', (e) => {
+            const key = e.key;
+            
+            if (key >= '0' && key <= '9') {
+                appendToDisplay(key);
+            } else if (key === '.') {
+                appendToDisplay('.');
+            } else if (key === '+' || key === '-' || key === '*' || key === '/') {
+                appendToDisplay(key);
+            } else if (key === 'Enter' || key === '=') {
+                e.preventDefault();
+                calculate();
+            } else if (key === 'Escape') {
+                clearDisplay();
+            } else if (key === 'Backspace') {
+                deleteLast();
+            } else if (key === '%') {
+                appendToDisplay('%');
+            } else if (key === 'c' || key === 'C') {
+                if (e.ctrlKey) {
+                    copyResult();
+                }
+            } else if (key === 'h' || key === 'H') {
+                if (e.ctrlKey) {
+                    e.preventDefault();
+                    showHistory();
+                }
+            }
+        });
+
+        // دالة للعمليات المثلثية مع تحويل الدرجات
+        window.trigFunction = function(func, isInverse = false) {
+            try {
+                let num = parseFloat(currentInput);
+                let result;
+                
+                if (isInverse) {
+                    // الدوال العكسية (asin, acos, atan)
+                    switch(func) {
+                        case 'asin':
+                            result = Math.asin(num) * (180 / Math.PI);
+                            break;
+                        case 'acos':
+                            result = Math.acos(num) * (180 / Math.PI);
+                            break;
+                        case 'atan':
+                            result = Math.atan(num) * (180 / Math.PI);
+                            break;
+                    }
+                } else {
+                    // تحويل الدرجات إلى راديان للدوال المباشرة
+                    num = num * (Math.PI / 180);
+                    
+                    switch(func) {
+                        case 'sin':
+                            result = Math.sin(num);
+                            break;
+                        case 'cos':
+                            result = Math.cos(num);
+                            break;
+                        case 'tan':
+                            result = Math.tan(num);
+                            break;
+                    }
+                }
+                
+                if (result !== undefined) {
+                    display.innerText = result.toFixed(8);
+                    currentInput = result.toString();
+                    history.innerText = `${func}(${currentInput}) =`;
+                }
+            } catch (error) {
+                display.innerText = 'خطأ';
+            }
+        };
+
+        // دالة للتحويل بين الوحدات
+        window.convertUnits = function() {
+            let value = parseFloat(currentInput);
+            if (isNaN(value)) {
+                alert('الرجاء إدخال رقم أولاً');
+                return;
+            }
+            
+            let choice = prompt(
+                'اختر نوع التحويل:\n' +
+                '1. طول (متر ← كيلومتر)\n' +
+                '2. وزن (كيلوغرام ← رطل)\n' +
+                '3. درجة حرارة (مئوي ← فهرنهايت)\n' +
+                '4. مساحة (متر مربع ← قدم مربع)'
+            );
+            
+            let result;
+            switch(choice) {
+                case '1':
+                    result = value / 1000;
+                    alert(`${value} متر = ${result} كيلومتر`);
+                    break;
+                case '2':
+                    result = value * 2.20462;
+                    alert(`${value} كغ = ${result.toFixed(2)} رطل`);
+                    break;
+                case '3':
+                    result = (value * 9/5) + 32;
+                    alert(`${value}°C = ${result.toFixed(1)}°F`);
+                    break;
+                case '4':
+                    result = value * 10.7639;
+                    alert(`${value} م² = ${result.toFixed(2)} قدم²`);
+                    break;
+                default:
+                    if (choice !== null) alert('اختيار غير صحيح');
+            }
+        };
+
+        // إضافة زر لعرض التاريخ
+        setTimeout(() => {
+            const buttons = document.querySelector('.scientific-mode');
+            if (buttons) {
+                const historyBtn = document.createElement('button');
+                historyBtn.className = 'btn function';
+                historyBtn.innerText = '📋';
+                historyBtn.onclick = showHistory;
+                historyBtn.title = 'عرض التاريخ';
+                buttons.appendChild(historyBtn);
+                
+                const convertBtn = document.createElement('button');
+                convertBtn.className = 'btn function';
+                convertBtn.innerText = '🔄';
+                convertBtn.onclick = convertUnits;
+                convertBtn.title = 'تحويل الوحدات';
+                buttons.appendChild(convertBtn);
+            }
+        }, 100);
+
+        console.log('✅ تم تحميل التطبيق بنجاح');
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
